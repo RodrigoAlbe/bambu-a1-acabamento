@@ -10,7 +10,7 @@ rm -rf $out; mkdir -p $out
   || { echo "FALHOU:"; grep -iE 'error|invalid' $out/log.txt | tail -5; exit 1; }
 for g in $(unzip -Z1 $out/s.3mf | grep -E '^Metadata/plate_[0-9]+\.gcode$'); do
   echo "== $g"
-  unzip -p $out/s.3mf $g | grep -E '^; (model printing time|total layer number|printer_model|layer_height|seam_position|support_style|max_z_height)[: ]' | head -8
+  unzip -p $out/s.3mf $g | grep -E '^; (model printing time|total layer number|printer_model|layer_height|seam_position|seam_slope_type|support_style|max_z_height)[: ]' | head -9
   unzip -p $out/s.3mf $g | grep -cE '^M620 S[0-9]+A' | sed 's/^/M620 (1 = só a carga inicial; mais = trocas de cor): /'
 done
 unzip -p $out/s.3mf Metadata/slice_info.config | grep -E 'prediction|weight|warning' | grep -v timelapse

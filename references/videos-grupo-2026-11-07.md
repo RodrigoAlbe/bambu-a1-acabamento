@@ -13,7 +13,7 @@ Nenhum reel mostra A/B impresso em 0,08 numa A1. Tudo que é ajuste de fatiador 
 | Pedro Bernardes (DbTcy5MxvpQ) | 0,20 | top Z 0,25, interface top **4** ("vira uma cama") |
 | 3d Printing by Simo (DeRkx0GNYVO), A1 na tela | 0,20 | tree **slim**, interface top 3. Peça plana grande sai lisa por baixo |
 
-A AngelMaker (abaixo) usa o mesmo em 0,12: top Z 0,16, interface top 4–5.
+A AngelMaker (abaixo) usa o mesmo em 0,12: top Z 0,15 e interface top 4 (lidos no print do fatiador dela, 14/11).
 
 O que já estava na skill: interface top 3 (no `a1_convert.py`) e top Z 0,16 em 0,08 (A/B do Charizard). A regra "camada + 0,04" daria 0,12 em 0,08, então fica entre o 0,08 (arranca pedaço) e o 0,16 (melhor no A/B).
 Novo: **interface mais densa** (`support_interface_spacing` 0,1) e XY 0,38. Ninguém mostra isso em figura pequena.
@@ -40,9 +40,11 @@ Alinhada pra peça com quina; atrás pra miniatura com a frente virada pra você
 
 Ela faz action figure em várias peças, e o método inteiro bate com o que a skill já diz. O que acrescenta:
 - **Camada por peça:** 0,12 no personagem e 0,20 na base e nas pedras, que ninguém olha de perto.
-- **Velocidade:** topo a 80 mm/s e parede externa mais lenta; o preenchimento pode ir rápido. A A1 em 0,08 já sai com a parede a 60.
+- **Velocidade (print dela na tela, 04:00–04:45):** 1ª camada 50 e preenchimento da 1ª camada 80; parede externa 150, interna 180, pequenos perímetros 50%, preenchimento 250, sólido interno 180, **topo 80**, "desacelerar para saliências" ligado. Ela diz que baixa a parede externa, mas 150 não é lento: o único valor baixo é o topo. A A1 em 0,08 HQ já sai com a parede a 60, então nada disso muda a skill.
+- **Qualidade (print, 02:10):** camada 0,12, 1ª camada 0,2; largura de linha 0,42 (padrão, externa, topo, sólido), 0,45 (interna, preenchimento), 0,5 (1ª camada), suporte 0,35 (alterado); costura alinhada. Perfil "PLA silk STL @Bambu Lab A1 0.4 nozzle": é a mesma A1 0,4 nossa.
 - **Orientação antes de tudo:** gire cada peça pensando de onde o personagem vai ser visto, pra o suporte cair na face escondida. A perna do Mandaloriano foi de cabeça pra baixo, com o suporte dentro da cintura, e a perna saiu sem marca. Capacete e rosto vão "olhando pra baixo", nunca virados pra cima: as últimas camadas do topo é que deixam anel.
-- **Suporte em 0,12:** top Z 0,16 (de novo, camada + 0,04), bottom Z 0,20, tree hybrid automático, interface top 4–5 e bottom 2.
+- **Suporte em 0,12 (print, 11:20–12:20, conferido em 1080p em 14/11):** árvore (auto), estilo árvore híbrida, ângulo limite 20, "remove pequenas saliências" ligado, sem raft; densidade da 1ª camada 90%, expansão da 1ª camada 3 mm, alças de parede 0, espaçamento do padrão 2,5. **Top Z 0,15 e bottom Z 0,2; interface top 4 e bottom 1.**
+  - Fala × tela: ela diz top Z "0,16" e interface "quatro a cinco" em cima e "dois" embaixo. Vale a tela (0,15 / 4 / 1). A nota de 07/11 tinha a fala (0,16, 4–5, 2).
 - **Filamento:** ela prefere silk, porque sai mais liso e às vezes nem pinta. Branco dá resultado ruim pra ela em peça com muito suporte (relato pessoal, sem teste). Isso contraria a skill, que manda fosco pra esconder linha e diz que silk é a pior base pra pintar; fica a regra da skill, já que pintamos.
 - **Acabamento:** lixa d'água de 150–200 até 600, molhada. Primer cinza automotivo (ColorArte), ou primer preto líquido quando vai ter tinta metálica (o metal ganha contraste e sombra). O primer mostra os defeitos: volta com massa e lixa e passa outro.
 - **Emenda de peça:** Durepox pra unir perna e base; massa pra pequenas correções, que é mais fácil de lixar.

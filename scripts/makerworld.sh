@@ -16,10 +16,17 @@ for i in d.get("instances",[]):
 get)
   json=$(osascript <<OSA
 tell application "Safari"
+  -- acha a janela pela URL: "front window" pegou outra aba aberta no Safari (20/11) e fechou a janela errada
   make new document with properties {URL:"https://makerworld.com/api/v1/design-service/instance/$2/f3mf?type=download"}
   delay 6
-  set r to do JavaScript "document.body.innerText" in current tab of front window
-  close front window
+  set r to ""
+  set ids to id of every window whose URL of current tab contains "instance/$2/f3mf"
+  repeat with i in ids
+    if r is "" then set r to do JavaScript "document.body.innerText" in current tab of window id i
+  end repeat
+  repeat with i in ids
+    close window id i
+  end repeat
   return r
 end tell
 OSA
