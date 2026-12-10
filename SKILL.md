@@ -42,8 +42,9 @@ Equipamento do autor (troque pelo seu): Bambu Lab A1, bico 0,4, AMS lite, mesa *
 | **Leva carga** que não fica à vista (suporte, gancho) | `0.20mm Standard ... tipo=base wall_loops=4 sparse_infill_density=25% sparse_infill_pattern=gyroid` | o que vale sempre + as chaves do autor + 4 paredes e 25% | mais parede rende mais força que mais preenchimento; simule antes (seção "Peça que leva peso") |
 | **Articulada, rosca ou vaso** | `<camada do autor> ... tipo=base` | o que vale sempre + as chaves do autor | a folga das juntas e da rosca foi calculada pelo autor naquela camada: mantenha. Articulada o `tipo.py` não reconhece (sugere figura): veja o nome e o `plate_1.png` |
 
-**Somam a qualquer tipo** (o `tipo.py` avisa os dois primeiros):
+**Somam a qualquer tipo** (o `tipo.py` avisa os três primeiros):
 - **Alta e estreita** (altura/√contato > 1,5): `brim_type=outer_only brim_width=8 brim_object_gap=0.12` e viagem em 400 (portão 1 e 3). Em PETG, `brim_object_gap=0`.
+- **Placa grande e chata** (maior lado ≥ 140 mm, altura abaixo de 15% dele): `brim_type=outer_only brim_width=8 brim_object_gap=0.12`. Sem aba as pontas levantam (portão 1). Vale mesmo em peça baixa.
 - **Cores lado a lado na mesma camada:** torre de limpeza fora da peça; com ilhas pequenas (QR code, letra), `antifio.py` (portão 7).
 - **Topo que ninguém vê** (face colada, fundo de bandeja): devolva `top_surface_speed=150 top_surface_acceleration=2000`. O topo lento custou +1 h numa moldura escondida (11/11).
 - **Teto de tempo em peça maciça:** o tempo é volume ÷ vazão do filamento (Generic PLA: 12 mm³/s), e trocar 0,20 por 0,28 quase não muda. Compare o `filament_max_volumetric_speed` do autor com o nosso antes de prometer o tempo dele. Pergunte o teto antes de fatiar quando o perfil do autor passa de 3 h, e diga o que cedeu.
@@ -265,6 +266,10 @@ Detalhe e números em `references/cad-mecanico-2026-11.md`; código em uma pasta
 
 Confira no G-code fatiado, não no perfil. Se algum item falhar, corrija antes de abrir no Bambu:
 1. **Base de apoio:** meça a área de contato com a mesa de cada peça. Toda figura ou peça com altura/√área > 1,5 leva brim `outer_only` de 8 mm com gap 0,12 (PLA, desde 21/11: a borda sai sem rebarba) ou 0 (PETG, que solta mais). Brim só em parte das peças não basta: na placa 4 da luminária, uma figura sem brim soltou.
+   - **Placa grande e chata levanta as pontas sem aba.** Dois casos em PLA, com mesa a 45 °C conferida no G-code: capa A5 de 153 × 215 × 2,1 mm (15/11, bico 220 °C, cancelada) e base LEGO de 144 × 144 × 5 mm (09/12, bico 200 °C, `no_brim`). Com maior lado ≥ 140 mm e altura abaixo de 15% dele, grave `brim_type=outer_only brim_width=8 brim_object_gap=0.12` e confira `FEATURE: Brim` no G-code.
+     - Medido no fatiador na base LEGO (09/12): 758 linhas de aba na 1ª camada, +3 min e +1,1 g. A peça ocupa 16 mm a mais em cada eixo.
+     - `brim_type=brim_ears` (orelha só no canto) gerou 0 linhas pelo CLI no Bambu Studio 2.8.2. Não use por `chave=valor`.
+     - Nenhuma placa foi impressa com essa aba ainda. Abaixo de 140 mm não há caso medido.
    - **Acima de ~3, brim não segura.** O Giro do suporte de celular (18/11) imprimia de cabeça pra baixo, apoiado na beirada da argola (6,5 × 8,6 mm), com 36 mm de altura e um disco de 28 mm em cima: altura/√área 4,8. Mesmo com brim de 8 mm, tombou no meio da placa 2, virou espaguete e o plástico queimado no bico caiu na peça vizinha.
    - O que fazer, nesta ordem: (1) no CAD, virar a maior face plana pra mesa; (2) se a face de cima precisa ser a de encaixe (dentes), suporte só a partir da mesa servindo de escora: `enable_support=1 support_type=tree(auto) support_style=tree_hybrid support_on_build_plate_only=1 support_threshold_angle=50` (o 50 pega cone de 45°). No Giro, a base do suporte ficou com 40 × 30 mm e segurou o disco até z 31: +6 min, +7 g e 3,5 saltos de teia por camada, só dentro do suporte.
    - Nas peças do nosso CAD, meça altura/√contato de cada peça na posição de impressão antes de exportar (`section` a z 0,1 mm), não só na placa pronta. O `tipo.py` não rodou nas placas do `monta.sh` e o Giro passou.

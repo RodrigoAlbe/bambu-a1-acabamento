@@ -66,6 +66,8 @@ for item in re.findall(r'<item [^>]*>', root):
     elif reta > 0.85: tipo = 'base  (parede reta: 0,20 e sem suporte)'
     else: tipo = 'base  (sem receita testada: avise)'
     avisos = [s for s, c in (('alta e estreita: brim outer_only 8 mm, gap 0.12 (PETG: 0)', esbelta > 1.5),
+                             # shortcut: limiar dos 2 casos que levantaram (144 e 215 mm, PLA); baixar se uma placa menor levantar
+                             ('placa grande e chata: as pontas levantam sem aba; brim outer_only 8 mm, gap 0.12', dz < 0.15 * max(dx, dy) and max(dx, dy) >= 140),
                              (f'{len(set(ext))} cores' + (' lado a lado na mesma camada: torre de limpeza' if lado else ''), len(set(ext)) > 1),
                              ('pintada por triângulo (paint_color): conta como cores na mesma camada', pintado)) if c]
     print(f'{nome}: {dx:.0f} × {dy:.0f} × {dz:.0f} mm | contato {contato:.0f} mm², altura/√contato {esbelta:.1f} | '
